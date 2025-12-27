@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Momzland Food Court</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#FF956B',
+                            pink: '#E04E8B',
+                            dark: '#1C1917',
+                            light: '#FFF7ED',
+                            gray: '#44403C'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-stone-50 font-sans text-stone-800 antialiased overflow-x-hidden flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav id="navbar"
+        class="fixed w-full z-[100] transition-all duration-300 py-4 bg-black/90 shadow-lg backdrop-blur-md">
+        <div class="container mx-auto px-4 lg:px-6">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center gap-2 shrink-0">
+                    <img src="logo.jpg" alt="Momzland" class="h-12 w-auto rounded-full border-2 border-white/20">
+                </a>
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html"
+                        class="text-white hover:text-brand-orange transition-colors font-medium whitespace-nowrap">Home</a>
+                    <a href="about.html"
+                        class="text-white hover:text-brand-orange transition-colors font-medium whitespace-nowrap">About</a>
+                    <a href="menu.html"
+                        class="text-brand-orange transition-colors font-medium whitespace-nowrap">Menu</a>
+                    <a href="index.html#location"
+                        class="text-white hover:text-brand-orange transition-colors font-medium whitespace-nowrap">Location</a>
+                </div>
+                <button id="mobile-menu-btn"
+                    class="lg:hidden text-white text-2xl focus:outline-none z-[100] transition-transform duration-300">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 bg-brand-dark/95 transform translate-x-full flex flex-col items-center justify-center space-y-8 lg:hidden z-[90] pt-20">
+        <a href="index.html" class="text-2xl text-white font-medium hover:text-brand-orange mobile-link">Home</a>
+        <a href="about.html" class="text-2xl text-white font-medium hover:text-brand-orange mobile-link">About</a>
+        <a href="menu.html" class="text-2xl text-brand-orange font-medium mobile-link">Menu</a>
+    </div>
+
+    <!-- Page Header -->
+    <header class="pt-32 pb-16 bg-gradient-to-r from-brand-orange to-brand-pink text-white text-center px-4">
+        <h1 class="text-4xl md:text-6xl font-bold mb-4 drop-shadow-md">Our Menu</h1>
+        <p class="text-white/90 text-lg max-w-2xl mx-auto font-medium">Explore our delicious offerings.</p>
+    </header>
+
+    <!-- Content -->
+    <section class="py-20 bg-white min-h-[50vh] flex items-center justify-center">
+        <div class="text-center">
+            <h2 class="text-3xl font-bold text-gray-400 mb-4">Menu Coming Soon</h2>
+            <p class="text-gray-500">We are currently updating our online menu. Please check back later!</p>
+            <a href="https://wa.me/919876543210"
+                class="inline-block mt-8 bg-brand-orange text-white px-8 py-3 rounded-full font-bold hover:bg-orange-600 transition-colors">
+                Enquire on WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-neutral-900 text-white pt-16 pb-8 border-t border-neutral-800 mt-auto">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-500 text-sm">&copy; 2024 Momzland Food Court.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navbar = document.getElementById('navbar');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            mobileMenu.classList.toggle('translate-x-full');
+            document.body.style.overflow = isMenuOpen ? 'hidden' : 'auto';
+
+            // Toggle Icon
+            const icon = mobileMenuBtn.querySelector('i');
+            if (isMenuOpen) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+                navbar.classList.add('bg-black/90', 'backdrop-blur-md');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        }
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // Prevent initial load animation
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                mobileMenu.classList.add('transition-transform', 'duration-300');
+            }, 100);
+        });
+    </script>
+</body>
+
+</html>
